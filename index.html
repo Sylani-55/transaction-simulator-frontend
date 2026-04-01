@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>💳 Transaction Simulator</h1>
+
+  <!-- Transaction Section -->
+  <div class="section">
+    <h2>Make Transaction</h2>
+    <form id="transactionForm">
+      <input type="text" id="cardNumber" placeholder="Card Number" required />
+      <input type="password" id="pin" placeholder="PIN" required />
+
+      <select id="type">
+        <option value="withdraw">Withdraw</option>
+        <option value="topup">Topup</option>
+      </select>
+
+      <input type="number" id="amount" placeholder="Amount" required />
+      <button type="submit">Submit Transaction</button>
+    </form>
+    <div id="response"></div>
+  </div>
+
+  <!-- Balance Section -->
+  <div class="section">
+    <h2>Check Balance</h2>
+    <div class="balance-box">
+      <input type="text" id="balanceCard" placeholder="Card Number">
+      <button onclick="getBalance()">Check</button>
+    </div>
+    <div id="balanceResult"></div>
+  </div>
+
+  <!-- History Section -->
+  <div class="section">
+    <h2>Transaction History</h2>
+    <div class="balance-box">
+      <input type="text" id="historyCard" placeholder="Card Number">
+      <button onclick="getTransactions()">View</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
